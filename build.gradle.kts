@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+import com.lillicoder.adventofcode2025.gradle.CreateDayModuleTask
+
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.ktlint.gradle) apply false
@@ -27,4 +29,11 @@ subprojects {
     configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
         jvmToolchain(21)
     }
+}
+
+tasks.register<CreateDayModuleTask>("createDayModule") {
+    description = "Creates a new day module for a given day number (e.g. 10)"
+    group = "advent-of-code"
+    year = "2025"
+    day = "1"
 }
